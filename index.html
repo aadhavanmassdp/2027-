@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aadhavan’s 2027</title>
+<style>
+:root{color-scheme:light;--bg:#eef3f1;--card:#fff;--ink:#12302b;--mut:#566f69;--line:#cbdad5;--acc:#0b6e5f;--on:#fff;--hi:#ffd45c}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1d1a;--card:#172a26;--ink:#e6f2ee;--mut:#9bb7b0;--line:#2d4641;--acc:#5fd3bd;--on:#08211c}}
+*{box-sizing:border-box}body{margin:0 auto;max-width:720px;padding:16px;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+h1{font:700 2.2rem/1.1 Georgia,serif;margin:8px 0}h2{font:700 1.3rem Georgia,serif;margin:0 0 8px}h3{font-size:1rem;margin:14px 0 4px}
+nav{display:flex;gap:6px;overflow-x:auto;position:sticky;top:0;background:var(--bg);padding:8px 0}
+button,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+button[aria-pressed=true]{background:var(--acc);color:var(--on)}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:10px 0}
+label.c{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:var(--acc)}
+table{width:100%;border-collapse:collapse}td{border-bottom:1px solid var(--line);padding:7px 4px;vertical-align:top}td:first-child{white-space:nowrap;color:var(--mut);padding-right:10px}
+.big{font:700 2rem Georgia,serif;color:var(--acc)}small{color:var(--mut)}.f{display:grid;gap:4px;margin:8px 0}.sweet{border-left:6px solid var(--hi);padding-left:10px}
+</style></head><body>
+<h1>Aadhavan’s 2027</h1>
+<small>Land an SDET role. Post as a media creator. Lose belly fat. Heal the gut. Save for a car.</small>
+<nav id="nav"></nav><main id="m"></main>
+<script>
+const $=s=>document.querySelector(s);let S={};
+try{S=JSON.parse(localStorage.getItem('p27'))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem('p27',JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/"/g,'&quot;');
+const box=(k,t)=>`<label class="c"><input type="checkbox" data-k="${k}" ${S[k]?'checked':''}><span>${t}</span></label>`;
+const rows=a=>'<table>'+a.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')+'</table>';
+const card=(h,b)=>`<section><h2>${h}</h2>${b}</section>`;
+const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+let day=iso(new Date());if(day<'2027-01-01'||day>'2027-12-31')day='2027-01-01';
+// weekday: [SDET block, content block, workout]
+const W=[['Weekly review + plan','Batch plan 3 posts','Rest, easy walk'],
+['Java + DSA: 2 problems','Write 1 script (Tamil)','Brisk walk 30 min + strength'],
+['Selenium / Playwright','Record video','Brisk walk 40 min'],
+['API testing + SQL','Edit + publish','Strength + core 30 min'],
+['Java + DSA: 2 problems','Short/reel','Brisk walk 40 min'],
+['Framework project, push to GitHub','LinkedIn post + replies','Strength 30 min'],
+['Mock interview + job applications','Record 2 videos','Cycling or sport 45 min']];
+const N=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+// month: [name, SDET, content, health, money]
+const M=[['January','Java + testing basics refresh; update resume','Set up channel; 8 posts','Cut daily sugar; walk daily','Budget; start emergency fund'],
+['February','Selenium + TestNG framework','12 posts; fix a weekly slot','Add strength 2× a week','Get health insurance; open RD'],
+['March','API testing with Rest Assured; start applying','First collab outreach','Add fibre step by step','Car savings auto-debit'],
+['April','CI/CD: GitHub Actions; 20 applications','Find best format from analytics','Measure waist; adjust','Review spending'],
+['May','SQL + DSA drills; mock interviews','Start a series','Sleep 7–8 hours','Emergency fund: 1 month saved'],
+['June','Playwright project; interview push','Half-year audit','Raise walk to 45 min','Review car plan and target'],
+['July','Performance testing basics (JMeter)','Pitch 3 brands','Progress strength weights','Raise savings if income rose'],
+['August','AI in testing project','Tamil mini-course','Waist check','Emergency fund: 2 months'],
+['September','System design for test automation','Cross-post everywhere','Hold routine through festivals','Check credit report'],
+['October','Refine resume; senior-level mocks','Monetise: product or sponsor','Festival plan: one sweet day only','Compare cars; take test drives'],
+['November','Close offers or new role goals','Best-of compilation','Waist check','Get car loan quotes'],
+['December','Plan 2028','Year recap video','Celebrate the habit, not sugar','Decide: buy now or save longer']];
+const H=['Study SDET 2 hours','Create or post content','Walk / workout','No added sugar (except weekly sweet)','Curd or buttermilk + 2 veg servings','Protein in every meal','2.5 L water (more if hot)','Sleep by 10:30 pm','Note today’s spending'];
+function week(d){const x=new Date(d+'T12:00');x.setDate(x.getDate()-(x.getDay()+6)%7);return iso(x)}
+const V={
+Day(){const d=new Date(day+'T12:00'),w=d.getDay(),m=M[d.getMonth()],wk=week(day),used=S['s'+wk];
+let n=H.filter((_,i)=>S[day+'h'+i]).length;
+return card(N[w]+', '+d.getDate()+' '+m[0],`<input type="date" id="dt" min="2027-01-01" max="2027-12-31" value="${day}"> <p><b>This month:</b> ${m[1]}</p>`+rows([['6:00','Water, then '+W[w][2]],['7:30','Protein breakfast'],['9:00','SDET: '+W[w][0]+' (or before/after work)'],['13:00','Lunch: half plate vegetables, curd'],['17:00','Content: '+W[w][1]],['19:30','Light dinner, 10 min walk'],['21:00','Review, plan tomorrow'],['22:30','Sleep']]))
++card(`Habits ${n}/${H.length}`,H.map((h,i)=>box(day+'h'+i,h)).join(''))
++card('Weekly sweet',`<div class="sweet">${used?`Used on ${used}. No more sugar until next Monday.`:'One sweet is available this week. Best day: Sunday.'}</div><p><button id="sw">${used===day?'Undo':'I had my sweet today'}</button></p>`)},
+Week(){const wk=week(day);return card('Week of '+wk,rows(N.map((_,i)=>(i+1)%7).map(i=>[N[i],`${W[i][0]}<br>${W[i][1]}<br><small>${W[i][2]}</small>`]))+'<h3>Weekly targets</h3>'+['5 study days','10 job applications','3 posts published','150+ minutes of activity, 2 strength days','Only one sweet','Sunday review and money check'].map((t,i)=>box(wk+'w'+i,t)).join(''))},
+Month(){return M.map((m,i)=>`<section><h2>${m[0]}</h2>`+[['SDET',1],['Content',2],['Health',3],['Money',4]].map(([l,j])=>box('m'+i+j,`<b>${l}:</b> ${m[j]}`)).join('')+'</section>').join('')},
+Goals(){return card('Year goals',[['SDET offer','Framework on GitHub, 150 DSA problems, 200 targeted applications'],['Media creator','150 posts, one series, first paid work'],['Smaller belly','Waist down steadily; check monthly, not daily'],['Better gut','Regular meals, fibre, fermented food, sleep'],['Car fund','Emergency fund first, then down payment']].map((g,i)=>box('g'+i,`<b>${g[0]}</b><br><small>${g[1]}</small>`)).join(''))
++card('Belly and gut rules','<p>You can’t burn fat from the belly alone. Walking, strength work, protein and sleep reduce it along with overall fat.</p><p>Add fibre slowly. Eat idli, dosa, curd, buttermilk, vegetables, dal, fruit. Limit fried food and soft drinks. See a doctor for ongoing pain, bloating, blood in stool or unexplained weight change.</p>')},
+Car(){const v=(k,d)=>S[k]??d,p=+v('price',800000),dp=+v('dp',30),n=Math.max(1,+v('mon',30)),have=+v('have',0),r=+v('rate',6.5)/1200;
+const need=Math.max(0,p*dp/100-have*Math.pow(1+r,n)),sip=r?need*r/((Math.pow(1+r,n)-1)*(1+r)):need/n;
+const loan=p*(1-dp/100),emi=loan*(.095/12)/(1-Math.pow(1+.095/12,-48));
+const f=x=>'₹'+Math.round(x).toLocaleString('en-IN');
+return card('Car down payment',[['price','Car on-road price (₹)',p],['dp','Down payment (%)',dp],['mon','Months until purchase',n],['have','Already saved for car (₹)',have],['rate','Expected yearly return (%)',r*1200]].map(a=>`<label class="f">${a[1]}<input type="number" inputmode="decimal" min="0" data-n="${a[0]}" value="${esc(+(+a[2]).toFixed(2))}"></label>`).join('')+`<p>Save each month<br><span class="big">${f(sip)}</span></p><p>Loan ${f(loan)}, EMI about <b>${f(emi)}</b> for 48 months at an assumed 9.5%.</p><small>Keep EMI plus fuel, insurance and service within what your take-home pay can bear; a common cap is 10–15%.</small>`)
++card('Where to put money, in order',rows([['1. Safety','3–6 months of expenses in savings or a liquid fund'],['2. Cover','Health insurance; term cover if anyone depends on you'],['3. Car','Under 3 years: RD, FD or short-term debt fund. Avoid stocks'],['4. Long term','Only after 1–3: a low-cost index fund SIP, 5+ years, separate from the car'],['Avoid','Crypto, F&O, chit schemes or “guaranteed high return” offers for this goal']])+'<p><small>Post Office RD was 6.7% (Oct–Dec 2026, 5-year term). Check current rates and tax. This is general information, not advice from a licensed adviser.</small></p>')
++card('Backup','<small>Your ticks and numbers stay in this browser. Copy the backup text to keep them.</small><p><button id="ex">Show backup</button></p><textarea id="bk" hidden style="width:100%;height:90px"></textarea><p><button id="im" hidden>Restore from this text</button></p>')}};
+let tab='Day';
+function draw(){$('#nav').innerHTML=Object.keys(V).map(k=>`<button aria-pressed="${k===tab}" data-t="${k}">${k}</button>`).join('');$('#m').innerHTML=V[tab]()}
+document.addEventListener('click',e=>{const t=e.target;
+if(t.dataset.t){tab=t.dataset.t;draw();scrollTo(0,0)}
+if(t.id==='sw'){const k='s'+week(day);if(S[k]===day)delete S[k];else if(!S[k])S[k]=day;save();draw()}
+if(t.id==='ex'){$('#bk').hidden=$('#im').hidden=false;$('#bk').value=JSON.stringify(S)}
+if(t.id==='im'){try{S=JSON.parse($('#bk').value);save();draw()}catch(x){t.textContent='Text is not a valid backup'}}});
+document.addEventListener('change',e=>{const t=e.target;
+if(t.dataset.k){S[t.dataset.k]=t.checked}
+else if(t.dataset.n){S[t.dataset.n]=t.value===''?undefined:+t.value}
+else if(t.id==='dt'){if(t.value>='2027-01-01'&&t.value<='2027-12-31')day=t.value}
+else return;save();draw()});
+draw();
+</script></body></html>
